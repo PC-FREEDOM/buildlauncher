@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Build Launcher
+Name[ja]=ビルドランチャー
+Comment=Detect a project's build system and run the build from a GUI
+Comment[ja]=ソースコードのビルド方式を自動検出してGUIでビルドする
+Exec=buildlauncher
+Icon=buildlauncher
+Terminal=false
+StartupNotify=true
+Categories=Development;Building;
+Keywords=build;compile;cmake;make;

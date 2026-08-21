@@ -1,0 +1,15 @@
+Package: buildlauncher
+Version: 0.6.1-1
+Section: devel
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets
+Recommends: apt-file, policykit-1
+Maintainer: Kodashima Takahide <kodashima@localhost>
+Description: Auto-detecting GUI build launcher for source projects
+ Point it at a source code folder and it detects the build system
+ (CMake, Meson, Autotools, Make, Cargo, npm, Python, Gradle, or Maven)
+ and runs the build with a live log view.
+ .
+ On build failure, it parses the log, looks up likely missing packages
+ via apt-file, and offers to install and retry after confirmation.

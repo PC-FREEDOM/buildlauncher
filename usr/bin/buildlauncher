@@ -1,0 +1,23 @@
+#!/bin/sh
+# ビルドランチャーの起動スクリプト。
+# アプリケーションメニューのアイコンから起動された場合、標準エラー出力が
+# どこにも表示されないため、失敗時はログファイルに保存した上で
+# 可能であればエラーダイアログを表示する。
+
+LOGDIR="${XDG_CACHE_HOME:-$HOME/.cache}/buildlauncher"
+LOGFILE="$LOGDIR/error.log"
+mkdir -p "$LOGDIR"
+
+python3 /usr/share/buildlauncher/main.py "$@" 2>"$LOGFILE"
+status=$?
+
+if [ "$status" -ne 0 ]; then
+    MSG="ビルドランチャーの起動に失敗しました。詳細は $LOGFILE を確認してください。"
+    if command -v kdialog >/dev/null 2>&1; then
+        kdialog --error "$MSG" >/dev/null 2>&1
+    elif command -v zenity >/dev/null 2>&1; then
+        zenity --error --text="$MSG" >/dev/null 2>&1
+    fi
+fi
+
+exit "$status"
